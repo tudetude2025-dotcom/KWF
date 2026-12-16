@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 남아공 KWF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1820);--ink:light-dark(#14202a,#e9f0f4);--mute:light-dark(#5b6b77,#9fb1bd);
+--line:light-dark(#e3e9ee,#22333f);--card:light-dark(#f4f8fa,#122430);
+--sea:light-dark(#0b5c7a,#5fb3d4);--sea-d:#0b5c7a;--coral:light-dark(#d9553a,#f08468);--sun:#f2b134;
+--coral-bg:light-dark(#fdeae5,#3a1f19);--sun-bg:light-dark(#fff3d6,#3a2e12);--sea-bg:light-dark(#e4f1f6,#11303d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:640px;margin:0 auto}
+header{background:#0b5c7a;color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 18px 0;position:relative;overflow:hidden}
+header .t{position:relative;z-index:1}
+header small{font-size:13px;opacity:.85;display:block}
+header h1{margin:2px 0 0;font-weight:900;line-height:1.15}header .h1a{display:block;white-space:nowrap;font-size:clamp(22px,7.2vw,30px)}header .h1b{display:block;white-space:nowrap;font-size:clamp(18px,6.3vw,26px);font-weight:800;color:#ff5a48;margin-top:3px;letter-spacing:-.01em}
+header p{margin:6px 0 0;font-size:14px;opacity:.9}
+.tw{animation:tw 2.4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.35;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){.tw{animation:none}}
+header svg{display:block;width:100%;height:96px;margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+nav .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:640px;margin:0 auto}
+nav button{font:inherit;font-size:14px;font-weight:700;min-height:40px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);cursor:pointer;padding:0 2px;white-space:nowrap;letter-spacing:-.02em}
+nav button[aria-selected=true]{background:#0b5c7a;border-color:#0b5c7a;color:#fff}
+nav button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{padding:18px 16px 40px}
+section{display:none;animation:in .25s ease}section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+h2{font-size:24px;line-height:1.2;margin:0 0 4px;font-weight:900}
+h3{font-size:18px;margin:24px 0 8px;font-weight:700;color:var(--sea)}
+.lead{color:var(--mute);margin:0 0 14px;font-size:15px}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0}
+.kv{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:6px 10px;margin:0}
+.kv dt{color:var(--mute);font-size:14px;padding-top:1px}.kv dd{margin:0;font-weight:500}
+.pill{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 9px;white-space:nowrap}
+.p-k{background:var(--coral-bg);color:var(--coral)}.p-s{background:var(--sea-bg);color:var(--sea)}.p-y{background:var(--sun-bg);color:light-dark(#8a5a00,#f2c766)}
+.min{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.min div{background:var(--card);border-radius:14px;padding:12px 8px;text-align:center}
+.min b{display:block;font-size:30px;line-height:1.1;font-weight:900;color:var(--coral)}
+.min span{font-size:13px;color:var(--mute)}
+.chk{list-style:none;padding:0}.chk li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.chk li::before{content:"";flex:none;width:18px;height:18px;border:2px solid var(--sea);border-radius:5px;margin-top:3px}
+.days{display:grid;gap:6px;margin-top:10px}
+.day{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;border-radius:12px;padding:8px 10px;background:var(--card);align-items:start}
+.day .d{text-align:center;border-radius:10px;padding:4px 0;background:var(--bg);border:1px solid var(--line)}
+.day .d b{display:block;font-size:18px;line-height:1.1;font-weight:900}.day .d i{font-style:normal;font-size:12px;color:var(--mute)}
+.day.k{background:var(--coral-bg)}.day.k .d{border-color:var(--coral);color:var(--coral)}
+.day.s{background:var(--sun-bg)}.day.f{background:var(--sea-bg)}
+.day .r{font-size:14px;line-height:1.45}
+.day .r div{display:flex;gap:6px}.day .r em{flex:none;font-style:normal;font-size:12px;color:var(--mute);width:2.2em;padding-top:1px}
+.day .r strong{color:var(--coral)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.note{border-left:4px solid var(--sun);background:var(--sun-bg);border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0;font-size:15px}
+.roles{list-style:none;padding:0;margin:0}
+.roles li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);margin:0}
+.roles li b{font-weight:700}.roles li span{color:var(--mute);font-size:14px;text-align:right}
+.roles li .who{min-width:5em;text-align:center;border:1.5px dashed var(--line);border-radius:10px;padding:3px 8px;color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;font-size:13px}
+td.n{white-space:nowrap}
+details{background:var(--card);border-radius:14px;margin:10px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:8px}
+summary::after{content:"+";color:var(--sea);font-weight:900}details[open] summary::after{content:"–"}
+details .in{padding:0 16px 14px}
+details h4{margin:12px 0 4px;font-size:15px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:10px 16px 30px}
+.status{font-size:14px;color:var(--mute);margin:0 0 8px;min-height:0}.status:empty{display:none}
+.roles li.ed,.plist li.ed .tx{cursor:pointer}
+.roles li.ed:active,.plist li.ed .tx:active{opacity:.6}
+.roles li .who.set{border-style:solid;border-color:var(--sea);color:var(--sea);font-weight:700}
+.by{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.plist{list-style:none;padding:0;margin:0}
+.plist li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);margin:0}
+.box{flex:none;width:28px;height:28px;margin-top:1px;border:2px solid var(--sea);border-radius:7px;background:transparent;color:#fff;font:700 16px/1 inherit;padding:0;cursor:pointer;position:relative}
+.box::after{content:"";position:absolute;inset:-8px}
+.box[aria-pressed=true]{background:var(--sea);border-color:var(--sea)}
+.box[aria-pressed=true]::before{content:"✓"}
+.box:disabled{cursor:default}
+.plist li.done .tx{color:var(--mute);text-decoration:line-through}
+.tx{flex:1;padding-top:2px}.tx small{display:block;font-size:13px;color:var(--mute);text-decoration:none}
+.add{display:block;width:100%;min-height:46px;margin:12px 0 4px;border:1.5px dashed var(--sea);background:transparent;color:var(--sea);border-radius:12px;font:700 15px inherit;cursor:pointer}
+.add[hidden]{display:none}
+#sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.sh-bg{position:absolute;inset:0;background:rgba(5,20,30,.45)}
+.sh{position:relative;width:100%;max-width:640px;background:var(--bg);border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sh h3{margin:0 0 10px;color:var(--ink)}
+.sh label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.sh input,.sh select{width:100%;font:16px inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.sh input:focus,.sh select:focus{outline:3px solid var(--sun);outline-offset:1px}
+.sh-b{display:flex;gap:8px;margin-top:16px;align-items:center}.sh-b span{flex:1}
+.sh-b button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px inherit;cursor:pointer}
+.sh-b .pri{background:#0b5c7a;border-color:#0b5c7a;color:#fff}
+.sh-b .del{color:var(--coral);border-color:transparent;background:transparent;padding:0 4px}
+.sh-b .del.arm{background:var(--coral-bg);border-color:var(--coral)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14202a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
+#toast[hidden]{display:none}
+#nw{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}#nw[hidden]{display:none}.nw-bg{position:absolute;inset:0;background:rgba(5,20,30,.5)}.nw-box{position:relative;width:100%;max-width:420px;max-height:80vh;overflow:auto;background:var(--bg);border-radius:18px;padding:20px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.25);border-top:6px solid var(--coral)}.nw-box h3{margin:0 0 10px;color:var(--ink);font-size:20px}.nw-day{margin:10px 0}.nw-day b{display:inline-block;font-size:13px;color:var(--coral);background:var(--coral-bg);border-radius:99px;padding:1px 10px;margin-bottom:4px}.nw-day ul{margin:2px 0 0;padding-left:18px;font-size:15px}.nw-day li{margin:3px 0}.nw-ok{display:block;width:100%;min-height:48px;margin-top:14px;border:0;border-radius:12px;background:#0b5c7a;color:#fff;font:700 16px inherit;cursor:pointer}.nw-link{background:none;border:0;color:var(--sea);font:700 13px inherit;text-decoration:underline;cursor:pointer;min-height:36px}
+#pp{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}#pp[hidden]{display:none}#pp .sh input{width:100%;font:16px inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}#pp label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+ol{margin:0;padding-left:22px}ol li{margin:6px 0}
+.names{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.names li{margin:0;background:var(--card);border-radius:12px;padding:10px 6px;text-align:center;min-height:48px;display:flex;flex-direction:column;justify-content:center}
+.names li b{font-weight:700;font-size:16px}.names li small{font-size:12px;color:var(--mute)}
+.names li.ed{cursor:pointer}.names li.ed:active{opacity:.6}
+.count{font-size:15px;color:var(--mute);margin:0 0 12px}.count b{font-size:30px;font-weight:900;color:var(--coral);margin-right:2px}
+.scores{display:grid;gap:14px}
+.scores figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden}
+.scores .img{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.scores img{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#fff}
+.scores figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;font-weight:700}
+.mini{flex:none;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px inherit;cursor:pointer}
+label.add{display:flex;align-items:center;justify-content:center}
+#guide .card ul{margin-top:6px} .sg-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.sg-h b{font-size:16px}.sg-hint{font-size:13px;color:var(--mute)} .sg-pool{display:flex;flex-wrap:wrap;gap:6px} .chip{min-height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--sea);background:var(--bg);color:var(--ink);font:500 15px inherit;cursor:pointer} .chip.drv{border-color:var(--coral);color:var(--coral);font-weight:700} .chip.off{opacity:.4;text-decoration:line-through;border-style:dashed} .sg-opt{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}.sg-opt input{width:18px;height:18px} .drum{height:0;overflow:hidden;transition:height .3s}.drum.on{height:120px} .drum-in{height:120px;border-radius:16px;background:#0b5c7a;position:relative;overflow:hidden} .drum-in span{position:absolute;color:#fff;font-weight:700;font-size:15px;white-space:nowrap;animation:fly .9s linear infinite} @keyframes fly{0%{transform:translate(-40px,0) rotate(-8deg)}50%{transform:translate(40px,-30px) rotate(8deg)}100%{transform:translate(-40px,0) rotate(-8deg)}} .go{display:block;width:100%;min-height:54px;margin:14px 0 8px;border:0;border-radius:14px;background:var(--coral);color:#fff;font:900 20px inherit;cursor:pointer;letter-spacing:.05em} .go:disabled{opacity:.6} .vans{display:grid;gap:10px} .van{border-radius:14px;background:var(--card);padding:12px 14px;border-top:5px solid var(--sea)} .van:nth-child(2){border-top-color:var(--coral)}.van:nth-child(3){border-top-color:var(--sun)} .van-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.van-h b{font-size:19px;font-weight:900}.van-h span{font-size:13px;color:var(--mute)} .seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px} .seat{min-height:40px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;line-height:1.15;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-align:center;padding:2px;opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s} .seat.in{opacity:1;transform:none}.seat.empty{color:var(--mute);font-weight:400;border-style:dashed}.seat.d{background:var(--coral-bg);color:var(--coral)} .sg-act{display:flex;gap:8px;margin-top:12px}.sg-act[hidden]{display:none} @media(prefers-reduced-motion:reduce){.seat{transition:none}.drum-in span{animation:none}} .nt{background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0} .nt-h{display:flex;gap:8px;align-items:center;margin-bottom:8px}.nt-h b{font-size:17px} .nt-f{margin:8px 0 0;font-size:13px;color:var(--mute)} .photo{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;padding:0 14px;border-radius:10px;background:var(--sea-bg);color:var(--sea);font-weight:700;font-size:14px;text-decoration:none}#guide .card b{font-size:17px}
+.qt .qh{display:flex;gap:8px;align-items:center;margin-bottom:6px}.qt .qd{font-size:14px;color:var(--mute)}.qt b{font-size:17px;color:var(--coral)}.qt p{margin:4px 0 0}
+.pg{list-style:none;padding:0;margin:0}
+.pg li{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 2px;border-bottom:1px solid var(--line);margin:0}
+.pg .pt{font-weight:900;color:var(--coral);font-size:15px;white-space:nowrap;padding-top:1px}
+.pg b{font-size:16px}.pg small{display:block;font-size:13px;color:var(--mute)}
+.pg li.ed{cursor:pointer}.pg li.ed:active{opacity:.6}
+.pg.draft li{opacity:.75}
+.pg-sum{font-size:14px;color:var(--mute);margin:0 0 6px}.pg-sum:empty{display:none}
+.pg-sum b{color:var(--ink)}
+.mv{display:flex;flex-direction:column;gap:4px}
+.mv button{width:36px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px inherit;cursor:pointer;padding:0}
+.mv button:disabled{opacity:.3;cursor:default}
+.car-i{flex:none;width:40px;height:40px;border-radius:10px;background:#0b5c7a;display:grid;place-items:center}
+.cars{display:grid;gap:10px}
+.car{background:var(--card);border-radius:14px;padding:12px 14px}
+.car.ed{cursor:pointer}.car.ed:active{opacity:.6}
+.car-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+#carbox h4{margin:16px 0 4px;font-size:15px}
+.car-h b{font-size:18px;font-weight:900;color:var(--sea)}.car-h span{font-size:13px;color:var(--mute)}
+.car dl{display:grid;grid-template-columns:6em minmax(0,1fr);gap:6px 10px;margin:0}
+.car dt{color:var(--mute);font-size:14px;padding-top:2px}.car dd{margin:0;font-weight:700}
+.car dd.none{color:var(--mute);font-weight:400}
+.yt{display:flex;gap:12px;align-items:center;margin:8px 0 14px;padding:12px 14px;border-radius:14px;background:var(--coral-bg);color:var(--ink);text-decoration:none;min-height:56px}
+.yt b{display:block;font-size:16px}.yt small{display:block;font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.yt-i{flex:none;width:40px;height:28px;border-radius:8px;background:#e62117;position:relative}
+.yt-i::after{content:"";position:absolute;left:16px;top:8px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #fff}
+#lb{position:fixed;inset:0;z-index:25;background:#0a0f12;display:flex;flex-direction:column}
+#lb[hidden]{display:none}
+.lb-top{display:flex;gap:10px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;color:#fff}
+.lb-top b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-top a,.lb-top button{color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:9px;min-height:40px;padding:0 14px;font:700 14px inherit;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+.lb-in{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.lb-in img{display:block;width:100%;height:auto;background:#fff}
+.editbtn{float:right;margin:0 0 6px 8px;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--sea);background:transparent;color:var(--sea);font:700 14px inherit;cursor:pointer}
+.editbtn[hidden]{display:none}
+.editing{outline:2px dashed var(--sun);outline-offset:6px;border-radius:6px}
+.editing:focus{outline:2px dashed var(--sun)}
+#ebar{position:fixed;left:0;right:0;bottom:0;z-index:22;background:#14202a;color:#fff;display:flex;gap:8px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#ebar[hidden]{display:none}
+#ebar span{flex:1;font-size:14px}
+#ebar button{min-height:42px;padding:0 16px;border-radius:10px;border:0;font:700 15px inherit;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}
+#ebar .pri{background:var(--sun);color:#14202a}
+body.ed-on main{padding-bottom:90px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="t">
+    <small>더글로벌처치 아프리카 선교팀</small>
+    <h1><span class="h1a">2027 남아공 케이프타운</span><span class="h1b">Korean Worship Festival</span></h1>
+    <p>2027. 2. 2(화) – 2. 10(수) · 7박 9일</p>
+  </div>
+  <svg viewBox="0 0 400 96" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5c7a" stop-opacity="0"/><stop offset="1" stop-color="#e8664a" stop-opacity=".55"/></linearGradient></defs>
+    <rect width="400" height="96" fill="url(#sky)"/>
+    <g fill="#fff"><path class="tw" style="animation-delay:0s;transform-origin:334px 16px" d="M334 12.2Q334.836 15.164 337.8 16Q334.836 16.836 334 19.8Q333.164 16.836 330.2 16Q333.164 15.164 334 12.2Z"/><path class="tw" style="animation-delay:1.2s;transform-origin:346px 33px" d="M346 29.8Q346.704 32.296 349.2 33Q346.704 33.704 346 36.2Q345.296 33.704 342.8 33Q345.296 32.296 346 29.8Z"/><path class="tw" style="animation-delay:0.6s;transform-origin:60px 12px" d="M60 9Q60.66 11.34 63 12Q60.66 12.66 60 15Q59.34 12.66 57 12Q59.34 11.34 60 9Z"/><path class="tw" style="animation-delay:1.8s;transform-origin:120px 22px" d="M120 18.6Q120.748 21.252 123.4 22Q120.748 22.748 120 25.4Q119.252 22.748 116.6 22Q119.252 21.252 120 18.6Z"/><path class="tw" style="animation-delay:0.9s;transform-origin:210px 10px" d="M210 7Q210.66 9.34 213 10Q210.66 10.66 210 13Q209.34 10.66 207 10Q209.34 9.34 210 7Z"/></g>
+    <circle cx="270" cy="66" r="16" fill="#f2b134"/>
+    <path d="M0 96V70l40-8 26-20h150l22 16 30 4 20 12 40 2 72 10v10Z" fill="#083f55"/>
+    <path d="M66 42h150" stroke="#f2b134" stroke-opacity=".5" stroke-width="1.5"/>
+    <g class="crowd" fill="#0b0b0d" stroke="#0b0b0d" stroke-linecap="round"><g transform="translate(187.5 42.4) scale(0.64)"><circle cy="-9.6" r="1.75"/><path d="M0 -7.6V-3.4" stroke-width="2.9"/><path d="M-.7 -3.6l-.7 3.6M.7 -3.6l.7 3.6" stroke-width="1.3"/><path d="M-1 -6.4l-1.6 4.2M1 -6.4l2.4-5.8" stroke-width="1"/></g><g transform="translate(169 42.4) scale(0.82)"><circle cy="-9.6" r="1.75"/><path d="M0 -7.6V-3.4" stroke-width="2.9"/><path d="M-.7 -3.6l-.7 3.6M.7 -3.6l.7 3.6" stroke-width="1.3"/><path d="M-1 -6.4l-2.4-5.8M1 -6.4l1.6 4.2" stroke-width="1"/></g><g transform="translate(196.5 42.4) scale(0.88)"><circle cy="-9.6" r="1.75"/><path d="M0 -7.6V-3.4" stroke-width="2.9"/><path d="M-.7 -3.6l-.7 3.6M.7 -3.6l.7 3.6" stroke-width="1.3"/><path d="M-1 -6.4l-1.6 4.2M1 -6.4l2.4-5.8" stroke-width="1"/></g><g transform="translate(164 42.4) scale(0.9)"><circle cy="-9.6" r="1.75"/><path d="M0 -7.6V-3.4" stroke-width="2.9"/><path d="M-.7 -3.6l-.7 3.6M.7 -3.6l.7 3.6" stroke-width="1.3"/><path d="M-1 -6.4l-1.6 4.2M1 -6.4l2.4-5.8" stroke-width="1"/></g><g transform="translate(178.5 42.4) scale(0.95)"><circle cy="-9.6" r="1.75"/><path d="M0 -7.6V-3.4" stroke-width="2.9"/><path d="M-.7 -3.6l-.7 3.6M.7 -3.6l.7 3.6" stroke-width="1.3"/><path d="M-1 -6.4l-2.4-5.8M1 -6.4l1.6 4.2" stroke-width="1"/></g><g transform="translate(201 42.4) scale(0.97)"><circle cy="-9.6" r="1.75"/><path d="M0 -7.6V-3.4" stroke-width="2.9"/><path d="M-.7 -3.6l-.7 3.6M.7 -3.6l.7 3.6" stroke-width="1.3"/><path d="M-1 -6.4l-2.4-5.8M1 -6.4l1.6 4.2" stroke-width="1"/></g><g transform="translate(192 42.4) scale(1.0)"><circle cy="-9.6" r="1.75"/><path d="M0 -7.6V-3.4" stroke-width="2.9"/><path d="M-.7 -3.6l-.7 3.6M.7 -3.6l.7 3.6" stroke-width="1.3"/><path d="M-1 -6.4l-2.4-5.8M1 -6.4l1.6 4.2" stroke-width="1"/></g><g transform="translate(173.5 42.4) scale(1.05)"><circle cy="-9.6" r="1.75"/><path d="M0 -7.6V-3.4" stroke-width="2.9"/><path d="M-.7 -3.6l-.7 3.6M.7 -3.6l.7 3.6" stroke-width="1.3"/><path d="M-1 -6.4l-1.6 4.2M1 -6.4l2.4-5.8" stroke-width="1"/></g><g transform="translate(183 42.4) scale(1.1)"><circle cy="-9.6" r="1.75"/><path d="M0 -7.6V-3.4" stroke-width="2.9"/><path d="M-.7 -3.6l-.7 3.6M.7 -3.6l.7 3.6" stroke-width="1.3"/><path d="M-1 -6.4l-1.6 4.2M1 -6.4l2.4-5.8" stroke-width="1"/></g></g>
+    <path d="M0 96V84c60-6 140-6 200 0s140 6 200 0v12Z" fill="#0b5c7a"/>
+  </svg>
+</header>
+
+<nav aria-label="섹션"><div class="g" role="tablist">
+  <button role="tab" data-t="overview">개요</button>
+  <button role="tab" data-t="people">참석자</button>
+  <button role="tab" data-t="schedule">일정표</button>
+  <button role="tab" data-t="ministry">사역계획</button>
+  <button role="tab" data-t="roles">팀사역</button>
+  <button role="tab" data-t="program">KWF 순서표</button>
+  <button role="tab" data-t="prep">준비물</button>
+  <button role="tab" data-t="scores">악보</button>
+  <button role="tab" data-t="minutes">회의록</button>
+  <button role="tab" data-t="etc">숙소·렌트카</button>
+  <button role="tab" data-t="guide">가이드북</button>
+  <button role="tab" data-t="qt">큐티</button>
+  <button role="tab" data-t="seat">차량배치</button>
+  <button role="tab" data-t="notice">공지사항</button>
+</div></nav>
+
+<main>
+<section id="overview">
+<button class="editbtn" data-e="overview" hidden>✎ 편집</button>
+<div data-c="overview">
+  <h2>개요</h2>
+  <p class="lead">처음 진행하는 KWF이므로 소규모로 시작하고, 이후 필요한 부분을 계속 확대합니다.</p>
+  <div class="min">
+    <div><b>3</b><span>KWF 집회</span></div>
+    <div><b>1</b><span>어린이 사역</span></div>
+    <div><b>1</b><span>전도</span></div>
+  </div>
+  <div class="card"><dl class="kv">
+    <dt>기간</dt><dd>2027. 2. 2(화) – 2. 10(수)</dd>
+    <dt>장소</dt><dd>남아공 케이프타운 · 마지막 날 Sutherland</dd>
+    <dt>출국</dt><dd>ET 0673 · 2/02 00:05 인천</dd>
+    <dt>귀국</dt><dd>ET 0844 · 2/09 13:50 케이프타운 → 2/10 15:45 인천</dd>
+    <dt>KWF</dt><dd>청소년 대상, 집회당 약 100명, 교회 옆 센터 2층</dd>
+  </dl></div>
+  <h3>지금 확인할 것</h3>
+  <ul class="chk">
+    <li>항공권: 화·목요일 가격 확인 후 120만원대에서 예약</li>
+    <li>숙소, 렌트카 확정</li>
+    <li>KWF 대상 확정 → 대상별 KWF 시간 배정 (선교사님과 상의)</li>
+    <li>어린이 사역 학교 선정, 일정 확정</li>
+    <li>음향 장비 렌트처 확인</li>
+    <li>장년 선교비 결정</li>
+    <li>세관용 Letter, 온라인 입국 서류</li>
+  </ul>
+  <h3>기도 제목</h3>
+  <ol>
+    <li>아프리카 땅에서 진행되는 첫 번째 KWF가 오직 주님의 뜻과 인도하심을 따라 나아가는 아름다운 선교가 될 수 있도록</li>
+    <li>이번 선교를 시작으로 아프리카에 성령의 역사가 나타남으로 예배가 회복되고, 가는 곳마다 교회가 세워지도록</li>
+    <li>선교팀원들이 먼저 회개함으로 마음을 정결케 하여 하나님께서 귀히 쓰시는 그릇이 되도록</li>
+    <li>그 땅을 향한 아버지의 뜻을 깨달아 알게 하시고, 예수 그리스도의 복음을 전하는 데 크게 쓰임받는 TGC 교회가 되도록</li>
+    <li>오직 하나님의 영광을 위하여 달려가도록</li>
+  </ol>
+</div>
+</section>
+
+<section id="people">
+  <h2>참석자</h2>
+  <p class="count">총 <b id="pcount">–</b>명</p>
+  <p class="status" id="st-people">불러오는 중…</p>
+  <ul class="names" id="plist"></ul>
+  <button class="add" data-add="people" hidden>+ 참석자 추가</button>
+</section>
+
+<section id="schedule">
+<button class="editbtn" data-e="schedule" hidden>✎ 편집</button>
+<div data-c="schedule">
+  <h2>일정표 (미정)</h2>
+  <div class="legend"><span class="pill p-k">사역</span><span class="pill p-y">쉼·별 보기</span><span class="pill p-s">이동</span></div>
+  <div class="days" id="days"></div>
+  <div class="note"><b>Check point</b> · 대상을 먼저 정하고, 대상에 따라 KWF 시간을 배정합니다. (장년, 중학생, 어린이, 아버지학교, 리더, 길거리 전도자 등 — 선교사님과 상의)</div>
+  <p class="lead">어린이 사역 일정은 추후 확정 예정입니다.</p>
+</div>
+</section>
+
+<section id="ministry">
+<button class="editbtn" data-e="ministry" hidden>✎ 편집</button>
+<div data-c="ministry">
+  <h2>사역 계획</h2>
+  <p class="lead">총 5회 — 인원이 적어 모든 팀원이 함께 참여합니다.</p>
+  <h3>KWF · 3회</h3>
+  <div class="card"><dl class="kv">
+    <dt>장소</dt><dd>교회 옆 센터 2층 (지난번 점심 식사한 건물)</dd>
+    <dt>규모</dt><dd>집회당 약 100명 (센터 공간 제한)</dd>
+    <dt>대상</dt><dd>청소년 중심 — 교회 청소년·장년, 어린이, 교도소 등은 선교사님과 조율 중</dd>
+    <dt>음향</dt><dd>현장 장비 없음, 별도 렌트</dd>
+    <dt>세션</dt><dd>악기 대여가 어려워 음원(MR)으로 진행</dd>
+    <dt>이동</dt><dd>선교사님 사역 지역 아이들을 봉고로 이동, 우리 렌트카 지원</dd>
+  </dl></div>
+  <p class="lead">별도 장소를 빌리면 200~300명도 가능하지만, 안전과 첫 KWF임을 고려해 선교사님 가용 범위 안에서 진행합니다.</p>
+  <h3>어린이 사역 · 1회</h3>
+  <ul><li>초등학교 방문, 여러 학교 중 선택 예정</li><li>수업 시간 중 한 시간을 배정받아 집회</li></ul>
+  <h3>전도 · 1회</h3>
+  <ul><li>선교사님 사역 지역에서 진행</li><li>전도 물품 별도 준비</li></ul>
+  <h3>그 밖의 일정</h3>
+  <ul><li>희망봉 방문, 케이프타운 정탐 (2/07)</li><li>Sutherland 별 보기 — A Time with God / Under the Stars (창 15:5~6)</li></ul>
+</div>
+</section>
+
+<section id="roles">
+  <h2>팀사역</h2>
+  <div class="note">현재 담당자는 확정이 아니며, 언제든 수정할 수 있습니다.</div>
+  <p class="status" id="st-roles">불러오는 중…</p>
+  <ul class="roles" id="rolelist"></ul>
+  <button class="add" data-add="roles" hidden>+ 사역 추가</button>
+</section>
+
+<section id="program">
+  <h2>KWF 순서표</h2>
+  <p class="status" id="st-program">불러오는 중…</p>
+  <div class="pg-sum" id="pg-sum"></div>
+  <ol class="pg" id="pglist"></ol>
+  <button class="add" id="pg-seed" hidden>이 초안으로 시작하기</button>
+  <button class="add" data-add="program" hidden>+ 순서 추가</button>
+</section>
+
+<section id="prep">
+  <h2>준비물</h2>
+  <p class="status" id="st-prep">불러오는 중…</p>
+  <div id="preplist"></div>
+  <button class="add" data-add="prep" hidden>+ 항목 추가</button>
+  <button class="editbtn" data-e="prepnote" hidden style="margin-top:18px">✎ 편집</button>
+  <div data-c="prepnote">
+  <div class="note">핸드캐리 물품은 세관이 엄격하게 관리하며 세금을 물릴 수 있습니다. 같은 물품은 여러 사람 짐에 나눠 담고, 입국할 때도 나눠서 이동하세요.</div>
+  <h3>현지 치안</h3>
+  <p>평소 수준이며 특별한 이슈는 없습니다. (선교사님 확인)</p>
+  </div>
+</section>
+
+<section id="scores">
+  <h2>악보</h2>
+  <a class="yt" href="https://www.youtube.com/playlist?list=PLXiOvrr60o2E" target="_blank" rel="noopener"><span class="yt-i" aria-hidden="true"></span><span><b>YouTube 재생목록</b><small>youtube.com/playlist?list=PLXiOvrr60o2E</small></span></a>
+  <p class="lead">곡별 악보 이미지를 모아 둡니다. 악보를 누르면 크게 볼 수 있습니다.</p>
+  <p class="status" id="st-scores">불러오는 중…</p>
+  <div class="scores" id="slist"></div>
+  <label class="add" id="upl" hidden>+ 악보 이미지 올리기<input type="file" id="upf" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden></label>
+</section>
+
+<section id="minutes">
+<button class="editbtn" data-e="minutes" hidden>✎ 편집</button>
+<div data-c="minutes">
+  <h2>회의록</h2>
+  <p class="lead">추가 논의는 아프리카 선교팀 단톡방에서 진행합니다.</p>
+  <details open>
+    <summary>11/29 · 아프리카 선교 모임</summary>
+    <div class="in">
+      <h4>선교 일정 및 사역계획 소개</h4><ul><li>단톡방 게시판에 링크 참조</li></ul>
+      <h4>KWF 장소</h4><ul><li>센터 현장 사진 보내주시기로 함</li></ul>
+      <h4>음향장비</h4><ul><li>핸드캐리 가능한 물품은 한국에서 준비(마이크 등)</li></ul>
+      <h4>팀사역</h4><ul><li>팀사역은 언제든 변경이 가능하고, 마음에 감동이 있는 사역이 있으면 언제든 지원해 주시기 바랍니다.</li></ul>
+      <h4>정기모임</h4><ul><li>선교팀 모임에 우선순위 높여야 함</li><li>12월 중순부터 매주 정기 모임 진행(충만 간사님 일정 공지)</li></ul>
+      <h4>기타</h4><ul><li>대부분의 비품 및 피딩물품은 한국에서 구매(초코파이, 비닐봉지 등)</li><li>가이드북은 별도 책자 만들지 않고 선교 링크로 대체</li><li>기도편지, Thanks 카드 디자인은 이현희 집사님 참여하여 협업함</li><li>숙소는 가예약 상태이며, 지속 검색 예정(관심 갖고 도움 부탁)</li><li>차량 운전자는 목사님, 김충만 간사님, 조종훈 집사님 예약 필요(보조운전자는 전지종, 박승래 집사님)</li></ul>
+    </div>
+  </details>
+  <details>
+    <summary>11/18 · KWF 진행 논의 (선교사님 협의)</summary>
+    <div class="in">
+      <h4>개요</h4><ul><li>총 5번의 사역 (KWF 3회, 학교 방문 1회, 전도 1회)</li><li>청소년 대상 KWF 3회 (100여 명 규모)</li></ul>
+      <h4>KWF 3회</h4><ul><li>교회 옆 센터 2층에서 진행</li><li>음향 장비 없음, 별도 렌트</li><li>집회당 100여 명 (공간 제한)</li><li>아이들 봉고 이동 — 우리 렌트카 지원 필요</li><li>200~300명도 가능하나 안전과 첫 KWF임을 고려해 선교사님 가용 범위 안에서 진행</li></ul>
+      <h4>어린이 사역 1회</h4><ul><li>여러 학교 중 선택, 수업 시간 중 한 시간 배정</li></ul>
+      <h4>전도 1회</h4><ul><li>선교사님 사역 지역, 전도 물품 준비</li></ul>
+      <h4>기타</h4><ul><li>KWF·전도용 피딩 물품 준비</li><li>치안은 평소 수준, 특별한 이슈 없음</li><li>세관 대비 Letter 준비, 같은 물품 분산 포장(박스 지양), 입국 시 분산 이동</li><li>온라인 입국 서류 사전 작성</li></ul>
+      <p><b>결론:</b> 첫 KWF이므로 소규모로 진행하고 이후 계속 확대</p>
+    </div>
+  </details>
+  <details>
+    <summary>11/15 · 아프리카 선교 모임</summary>
+    <div class="in">
+      <p>전체 일정은 담임목사님과 선교사님께 공유 완료.</p>
+      <h4>KWF 3일간 진행</h4><ul><li>인원이 적어 모두 함께 참여</li><li>장비 대여가 어려워 세션은 음원으로</li></ul>
+      <h4>장소 및 대상</h4><ul><li>선교사님과 조율 중 (교회 청소년·장년, 어린이, 교도소 등)</li></ul>
+      <h4>항공권</h4><ul><li>지난주 다시 하락, 화·목요일 확인 후 120만원대에서 예약</li></ul>
+      <h4>기타</h4><ul><li>희망봉 방문, 마지막 날 별 보기 좋은 곳 확인 중</li><li>숙소, 렌트카 확인 중</li><li>1인당 짐 2개 → 선교사님 섬김 물품 준비</li><li>선교비: 학생 50만원, 장년 검토 중</li><li>자막·사진·영상·음향·싱어·워십·안내·어린이 사역·통역·운전 담당은 추후 공지</li></ul>
+    </div>
+  </details>
+</div>
+</section>
+<section id="etc">
+<button class="editbtn" data-e="etc" hidden>✎ 편집</button>
+<div data-c="etc">
+  <h2>숙소·렌트카</h2>
+  <h3>항공편</h3>
+  <table>
+    <thead><tr><th>구간</th><th>편명</th><th>출발 → 도착</th></tr></thead>
+    <tbody>
+      <tr><td>인천 → 케이프타운</td><td class="n">ET 0673</td><td>2/02 00:05 → 14:10</td></tr>
+      <tr><td>케이프타운 → 인천</td><td class="n">ET 0844</td><td>2/09 13:50 → 2/10 15:45</td></tr>
+    </tbody>
+  </table>
+  <p>항공료가 다시 내려감 → 화·목요일 확인 후 <b>120만원대</b>에서 예약. <span class="pill p-y">미예약</span></p>
+  <h3>숙소</h3>
+  <ul><li>케이프타운 숙소: 확인 중</li><li>Sutherland 숙소: 확인 중</li></ul>
+  <h3>선교비</h3>
+  <table><tbody>
+    <tr><td>학생</td><td class="n" style="text-align:right"><b>50만원</b></td></tr>
+    <tr><td>장년</td><td class="n" style="text-align:right">검토 중</td></tr>
+  </tbody></table>
+</div>
+<div id="staybox">
+  <h4 style="margin:16px 0 4px;font-size:15px"><span class="pill p-s">1안</span> 숙소 ① 한 곳 (18명)</h4>
+  <div class="car" style="margin:10px 0">
+    <div class="car-h"><b>케이프타운 숙소 ①</b><span>에어비앤비 · 6박 · 가예약</span></div>
+    <dl>
+      <dt>숙소</dt><dd>8-Bedroom Pool Home for Groups (침실 8개 · 수영장 · 바비큐)</dd>
+      <dt>주소</dt><dd>82 Provident North Street, Cape Town, Western Cape 7500</dd>
+      <dt>체크인</dt><dd>2/02(화) 오후 3:00</dd>
+      <dt>체크아웃</dt><dd>2/08(월) 오전 10:00</dd>
+      <dt>가격</dt><dd>423만원 (18명)</dd>
+      <dt>무료 취소</dt><dd>1/19까지</dd>
+      <dt>이용 규칙</dt><dd>밤 10시~아침 6시 소음 주의</dd>
+    </dl>
+    <a class="photo" href="https://www.airbnb.co.kr/rooms/1082249266678775018" target="_blank" rel="noopener">숙소 보기 →</a>
+  </div>
+  <h4 style="margin:16px 0 4px;font-size:15px"><span class="pill p-y">2안</span> 숙소 ② + ③ 조합 (18명)</h4>
+  <div class="car" style="margin:10px 0">
+    <div class="car-h"><b>케이프타운 숙소 ②</b><span>Booking.com · 6박 · 가예약</span></div>
+    <dl>
+      <dt>숙소</dt><dd>Tuinvrede Guesthouse</dd>
+      <dt>숙박</dt><dd>2/02(화) ~ 2/08(월)</dd>
+      <dt>가격</dt><dd>336만원 (14명)</dd>
+      <dt>무료 취소</dt><dd>1/2까지</dd>
+      <dt>참고</dt><dd>정원 10명 · 4명은 에어매트를 사전 준비해서 숙박해야 함</dd>
+    </dl>
+    <a class="photo" href="https://www.booking.com/hotel/za/tuinvrede-guesthouse.ko.html?aid=332731&amp;app_hotel_id=14142841&amp;checkin=2027-02-02&amp;checkout=2027-02-08&amp;from_sn=ios&amp;group_adults=4&amp;group_children=0&amp;label=Share-uWdPlT%401796182524&amp;no_rooms=1&amp;req_adults=4&amp;req_children=0&amp;room1=A%2CA%2CA%2CA%2C" target="_blank" rel="noopener">숙소 보기 →</a>
+  </div>
+  <div class="car" style="margin:10px 0">
+    <div class="car-h"><b>케이프타운 숙소 ③</b><span>Booking.com · 6박 · 가예약</span></div>
+    <dl>
+      <dt>숙소</dt><dd>Bread and Barrel Guesthouse</dd>
+      <dt>숙박</dt><dd>2/02(화) ~ 2/08(월)</dd>
+      <dt>가격</dt><dd>91만원 (4명)</dd>
+      <dt>무료 취소</dt><dd>1/2까지</dd>
+    </dl>
+    <a class="photo" href="https://www.booking.com/hotel/za/bread-and-barrel-guesthouse.ko.html?aid=332731&amp;app_hotel_id=1467666&amp;checkin=2027-02-02&amp;checkout=2027-02-08&amp;from_sn=ios&amp;group_adults=4&amp;group_children=0&amp;label=Share-GbKADD%401796182492&amp;no_rooms=1&amp;req_adults=4&amp;req_children=0&amp;room1=A%2CA%2CA%2CA%2C" target="_blank" rel="noopener">숙소 보기 →</a>
+  </div>
+  <p class="lead" style="margin:4px 0 0">케이프타운 숙소는 무료 취소로 가예약해 두었고, 최종 확정할 예정입니다.</p>
+  <h4 style="margin:16px 0 4px;font-size:15px"><span class="pill p-s">1안</span> 서덜랜드</h4>
+  <div class="car" style="margin:10px 0">
+    <div class="car-h"><b>서덜랜드 숙소 (1안)</b><span>게스트팜 · 1박</span></div>
+    <dl>
+      <dt>숙소</dt><dd>Blesfontein Guest Farm (실제 운영 중인 농장)</dd>
+      <dt>위치</dt><dd>서덜랜드에서 남서쪽 약 28km</dd>
+      <dt>객실</dt><dd>셀프 케이터링 유닛 9동 (옛 돌 마구간 등을 고친 건물)</dd>
+      <dt>모임 공간</dt><dd>공용 다이닝룸 (TV, 탁구대, 보드게임) · 저녁·아침 식사는 미리 요청 시 가능</dd>
+      <dt>별 보기</dt><dd>망원경 2대가 있는 농장 아마추어 천문대 · 빛 공해 매우 적음</dd>
+      <dt>숙박</dt><dd>2/08(월) ~ 2/09(화)</dd>
+      <dt>가격</dt><dd>43만원 (16명)</dd>
+      <dt>참고</dt><dd>특별 단체 요금 1인 R350 (정상가 R550) · 저녁 식사·별 관측 비용 별도</dd>
+    </dl>
+    <a class="photo" href="https://www.blesfontein.co.za/about.html" target="_blank" rel="noopener">숙소 보기 →</a>
+  </div>
+  <h4 style="margin:16px 0 4px;font-size:15px"><span class="pill p-y">2안</span> 서덜랜드</h4>
+  <div class="car" style="margin:10px 0">
+    <div class="car-h"><b>서덜랜드 숙소 (2안)</b><span>Booking.com · 1박 · 예약됨</span></div>
+    <dl>
+      <dt>숙소</dt><dd>Kambro Kind 게스트하우스 (정원, 공용 라운지, 바비큐 공간, 무료 주차)</dd>
+      <dt>주소</dt><dd>19 Piet Retief Street, Sutherland 6920</dd>
+      <dt>숙박</dt><dd>2/08(월) ~ 2/09(화)</dd>
+      <dt>가격</dt><dd>66만원 (17명)</dd>
+      <dt>무료 취소</dt><dd>12/27까지</dd>
+      <dt>참고</dt><dd>시내 중심이라 걸어서 다니기 좋음 · 밤에는 쌀쌀하니 겉옷 챙기기</dd>
+    </dl>
+    <a class="photo" href="https://www.booking.com/hotel/za/kambro-kind-b-amp-b.ko.html" target="_blank" rel="noopener">숙소 보기 →</a>
+  </div>
+</div>
+<div id="carbox">
+  <h3>렌트카</h3>
+  <a class="yt" href="https://m-kr.qeeq.com/" target="_blank" rel="noopener"><span class="car-i" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11h.5A1.5 1.5 0 0 1 21 12.5V17h-2v1.5a1 1 0 0 1-2 0V17H7v1.5a1 1 0 0 1-2 0V17H3v-4.5A1.5 1.5 0 0 1 4.5 11Zm2.2 0h9.6l-1.2-3.3a.5.5 0 0 0-.5-.3H8.9a.5.5 0 0 0-.5.3ZM6.5 15a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm11 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z" fill="#fff"/></svg></span><span><b>QEEQ 렌트카 예약</b><small>m-kr.qeeq.com</small></span></a>
+  <p class="status" id="st-cars">불러오는 중…</p>
+  <div class="cars" id="carlist"></div>
+  <button class="add" data-add="cars" hidden>+ 렌트카 추가</button>
+  <button class="editbtn" data-e="carnote" hidden style="margin-top:18px">✎ 편집</button>
+  <div data-c="carnote">
+  <h4>참고</h4>
+  <ul><li>QEEQ 통해 확인 중</li><li>KWF 청소년 참석자 이동 지원 (선교사님 사역 지역 아이들 이동)</li></ul>
+  </div>
+</div>
+</section>
+
+<section id="guide">
+<button class="editbtn" data-e="guide" hidden>✎ 편집</button>
+<div data-c="guide">
+  <h2>가이드북</h2>
+  <p class="lead">출발 전에 한 번씩 읽어 주세요. (초안 · 내용은 계속 보완합니다)</p>
+  <h3>방문하는 곳</h3>
+  <div class="card">
+    <b>희망봉 · 케이프 포인트</b>
+    <ul>
+      <li>아프리카 남서쪽 끝, 대서양을 내려다보는 곶</li>
+      <li>케이프 포인트 등대까지 걷거나 푸니큘러(산악 열차)로 오르기, ‘희망봉’ 표지판에서 단체 사진</li>
+      <li>바람이 매우 셈 · 개코원숭이가 음식을 낚아채니 간식은 가방 안에</li>
+    </ul>
+    <a class="photo" href="https://www.google.com/search?tbm=isch&amp;q=Cape+of+Good+Hope+Cape+Point" target="_blank" rel="noopener">사진 보기 →</a>
+  </div>
+  <div class="card">
+    <b>케이프타운 시내</b>
+    <ul>
+      <li>보캅(Bo-Kaap): 알록달록한 집들이 늘어선 언덕 마을</li>
+      <li>V&amp;A 워터프런트: 항구 앞 쇼핑·식당가, 테이블 마운틴이 정면으로 보임</li>
+      <li>사람 많은 곳에서는 소지품 주의, 해 지기 전 숙소 복귀</li>
+    </ul>
+    <a class="photo" href="https://www.google.com/search?tbm=isch&amp;q=Bo-Kaap+V%26A+Waterfront+Cape+Town" target="_blank" rel="noopener">사진 보기 →</a>
+  </div>
+  <div class="card">
+    <b>테이블 마운틴</b> <span class="pill p-y">검토 중</span>
+    <ul>
+      <li>케이프타운 뒤를 병풍처럼 두른 평평한 산, 도시와 바다가 한눈에</li>
+      <li>회전하는 케이블카로 정상까지 · 정상 산책로 한 바퀴</li>
+      <li>바람이 불면 케이블카 운행 중단 → 맑고 잔잔한 날 아침 일찍</li>
+    </ul>
+    <a class="photo" href="https://www.google.com/search?tbm=isch&amp;q=Table+Mountain+Cape+Town+cableway" target="_blank" rel="noopener">사진 보기 →</a>
+  </div>
+  <div class="card">
+    <b>마체스폰테인 (Matjiesfontein)</b>
+    <ul>
+      <li>케이프타운에서 차로 약 3시간, 카루 사막 가운데 옛 모습이 남은 작은 기찻길 마을</li>
+      <li>빅토리아풍 호텔과 거리, 옛 기차역 · 잠깐 쉬어 가며 브런치</li>
+      <li>건조하고 햇볕이 강함 · 물 챙기기</li>
+    </ul>
+    <a class="photo" href="https://www.google.com/search?tbm=isch&amp;q=Matjiesfontein+village" target="_blank" rel="noopener">사진 보기 →</a>
+  </div>
+  <div class="card">
+    <b>서덜랜드 (Sutherland)</b>
+    <ul>
+      <li>마체스폰테인에서 약 1시간 반 · 남아공 천문대(SALT 대형 망원경)가 있는 별의 마을</li>
+      <li>빛 공해가 거의 없어 은하수와 남십자성이 또렷 · A Time with God / Under the Stars (창 15:5~6)</li>
+      <li>한여름에도 밤엔 꽤 추움 → 두꺼운 겉옷, 담요 · 휴대폰 화면 밝기는 낮게</li>
+    </ul>
+    <a class="photo" href="https://www.google.com/search?tbm=isch&amp;q=Sutherland+South+Africa+night+sky+stars" target="_blank" rel="noopener">사진 보기 →</a>
+  </div>
+  <h3>입국</h3>
+  <ul>
+    <li>한국 여권은 남아공 무비자 입국 (이번 일정은 9일)</li>
+    <li>여권 유효기간과 빈 면(2쪽 이상)을 미리 확인</li>
+    <li>귀국 항공권(e-티켓)을 바로 보여줄 수 있게 준비</li>
+    <li>온라인 입국 서류 사전 작성</li>
+  </ul>
+  <h3>현지 기본 정보</h3>
+  <div class="card"><dl class="kv">
+    <dt>시차</dt><dd>한국보다 7시간 느림 (한국 오후 3시 = 케이프타운 오전 8시)</dd>
+    <dt>통화</dt><dd>남아공 랜드(ZAR) · 카드 사용 많음, 소액 현금 준비</dd>
+    <dt>전압</dt><dd>230V · 플러그 모양이 달라 멀티 어댑터 필요</dd>
+    <dt>날씨</dt><dd>2월은 한여름 · 낮 덥고 햇볕 강함, 아침저녁·Sutherland 밤은 쌀쌀</dd>
+  </dl></div>
+  <h3>짐 꾸리기</h3>
+  <ul>
+    <li>1인당 위탁 짐 2개 · 사역 물품은 여러 사람 짐에 나눠 담기</li>
+    <li>선크림, 모자, 선글라스, 얇은 겉옷 (별 보기용 따뜻한 옷)</li>
+    <li>상비약, 개인 약은 기내 가방에</li>
+  </ul>
+  <h3>안전 수칙</h3>
+  <ul>
+    <li>항상 2인 이상 함께 이동, 늦은 밤 외출 자제</li>
+    <li>휴대폰·지갑은 밖에 꺼내 두지 않기, 차 안에도 물건 두지 않기</li>
+    <li>현지 이동은 팀 차량으로, 선교사님 안내 따르기</li>
+  </ul>
+  <h3>비상 연락</h3>
+  <ul>
+    <li>팀 단톡방: 아프리카 선교팀</li>
+    <li>현지 선교사님 연락처: (추가 예정)</li>
+    <li>주남아공 대한민국 대사관: (추가 예정)</li>
+  </ul>
+</div>
+</section>
+<section id="qt">
+<button class="editbtn" data-e="qt" hidden>✎ 편집</button>
+<div data-c="qt">
+  <h2>큐티</h2>
+  <p class="lead">선교 기간 동안 <b>오늘의 양식</b> 본문으로 매일 아침 함께 묵상합니다.</p>
+  <div class="note">오늘의 양식 2027년 2월 본문은 아직 공개되지 않았습니다. 2월호가 나오면 날짜별 본문을 채워 넣고, 각 날짜의 링크는 그날 아침부터 열립니다.</div>
+  <div class="card qt"><div class="qh"><span class="pill p-s">2/02(화)</span> <span class="qd">출발</span></div>
+    <b>본문: 미정</b>
+    <a class="photo" href="https://www.odbkorea.org/20270202-2/" target="_blank" rel="noopener">오늘의 양식 2/02 보기 →</a>
+  </div>
+  <div class="card qt"><div class="qh"><span class="pill p-s">2/03(수)</span> <span class="qd">희망봉 · 준비</span></div>
+    <b>본문: 미정</b>
+    <a class="photo" href="https://www.odbkorea.org/20270203-2/" target="_blank" rel="noopener">오늘의 양식 2/03 보기 →</a>
+  </div>
+  <div class="card qt"><div class="qh"><span class="pill p-s">2/04(목)</span> <span class="qd">첫 KWF</span></div>
+    <b>본문: 미정</b>
+    <a class="photo" href="https://www.odbkorea.org/20270204-2/" target="_blank" rel="noopener">오늘의 양식 2/04 보기 →</a>
+  </div>
+  <div class="card qt"><div class="qh"><span class="pill p-s">2/05(금)</span> <span class="qd">어린이 사역 · KWF</span></div>
+    <b>본문: 미정</b>
+    <a class="photo" href="https://www.odbkorea.org/20270205-2/" target="_blank" rel="noopener">오늘의 양식 2/05 보기 →</a>
+  </div>
+  <div class="card qt"><div class="qh"><span class="pill p-s">2/06(토)</span> <span class="qd">전도 · KWF</span></div>
+    <b>본문: 미정</b>
+    <a class="photo" href="https://www.odbkorea.org/20270206-2/" target="_blank" rel="noopener">오늘의 양식 2/06 보기 →</a>
+  </div>
+  <div class="card qt"><div class="qh"><span class="pill p-s">2/07(일)</span> <span class="qd">주일예배</span></div>
+    <b>본문: 미정</b>
+    <a class="photo" href="https://www.odbkorea.org/20270207-2/" target="_blank" rel="noopener">오늘의 양식 2/07 보기 →</a>
+  </div>
+  <div class="card qt"><div class="qh"><span class="pill p-s">2/08(월)</span> <span class="qd">Sutherland</span></div>
+    <b>본문: 미정</b>
+    <a class="photo" href="https://www.odbkorea.org/20270208-2/" target="_blank" rel="noopener">오늘의 양식 2/08 보기 →</a>
+  </div>
+  <div class="card qt"><div class="qh"><span class="pill p-s">2/09(화)</span> <span class="qd">귀국</span></div>
+    <b>본문: 미정</b>
+    <a class="photo" href="https://www.odbkorea.org/20270209-2/" target="_blank" rel="noopener">오늘의 양식 2/09 보기 →</a>
+  </div>
+</div>
+</section>
+<section id="seat">
+  <h2>차량배치</h2>
+  <p class="lead">오늘 탑승할 사람을 확인하고 <b>섞기</b>를 누르면 1·2·3호차(각 8인승)에 고르게 나눠집니다. 한 사람이 돌리고 결과를 단톡방에 복사해 주세요.</p>
+  <div class="card">
+    <div class="sg-h"><b>오늘 탑승 <span id="sg-n">0</span>명</b><span class="sg-hint">이름을 누르면 불참 처리</span></div>
+    <div class="sg-pool" id="sg-pool"></div>
+    <label class="sg-opt"><input type="checkbox" id="sg-fix" checked> 운전자 고정 (1호차 이동훈 목사님·이문희 사모님 · 2호차 김충만 · 3호차 조종훈)</label>
+  </div>
+  <div class="drum" id="drum" aria-hidden="true"><div class="drum-in" id="drum-in"></div></div>
+  <button class="go" id="sg-go" type="button">섞기</button>
+  <p class="status" id="sg-msg" role="status"></p>
+  <div class="vans" id="vans"></div>
+  <div class="sg-act" id="sg-act" hidden><button class="mini" id="sg-copy" type="button">결과 복사</button><button class="mini" id="sg-again" type="button">다시 섞기</button></div>
+</section>
+
+<section id="notice">
+  <h2>공지사항</h2>
+  <p class="lead">매일의 모임 시간과 준비사항을 알려 드립니다. 최신 공지가 맨 위에 있습니다.</p>
+  <div id="noticelist">
+  <article class="nt">
+    <div class="nt-h"><span class="pill p-k">예시</span><b>공지 형식 예시</b></div>
+    <dl class="kv">
+      <dt>모임 시간</dt><dd>[시간] · [장소]</dd>
+      <dt>복장</dt><dd>단체티(흰색), 청바지</dd>
+      <dt>준비사항</dt><dd>간식 하나씩 챙기기</dd>
+    </dl>
+    <p class="nt-f">실제 공지는 날짜별로 이 위에 쌓입니다.</p>
+  </article>
+  </div>
+</section>
+</main>
+<footer><button type="button" class="nw-link" id="nw-open">업데이트 소식 보기</button><br>2027 남아공 케이프타운 KWF · 더글로벌처치 아프리카 선교팀</footer>
+</div>
+
+<div id="sheet" hidden>
+  <div class="sh-bg" data-x></div>
+  <form class="sh" id="shf" autocomplete="off">
+    <h3 id="sh-t"></h3>
+    <div id="sh-f"></div>
+    <div class="sh-b"><button type="button" class="del" id="sh-del">삭제</button><span></span><button type="button" data-x>취소</button><button type="submit" class="pri">저장</button></div>
+  </form>
+</div>
+<div id="lb" hidden>
+  <div class="lb-top"><b id="lb-t"></b><a id="lb-a" href="#" target="_blank" rel="noopener">원본</a><button type="button" id="lb-x">닫기</button></div>
+  <div class="lb-in"><img id="lb-i" alt=""></div>
+</div>
+<div id="ebar" hidden><span>편집 중 · 글자를 눌러 고치세요</span><button type="button" id="e-x">취소</button><button type="button" id="e-ok" class="pri">저장</button></div>
+<div id="pp" hidden>
+  <div class="sh-bg" data-px></div>
+  <form class="sh" id="ppf" autocomplete="off">
+    <h3 id="pp-t"></h3>
+    <dl class="kv" style="margin:6px 0 4px"><dt>영문 이름</dt><dd id="pp-en"></dd></dl>
+    <div id="pp-own" hidden>
+      <label for="pp-b">생년월일</label><input id="pp-b" name="b" maxlength="40">
+      <label for="pp-p">여권번호</label><input id="pp-p" name="p" maxlength="40">
+    </div>
+    <div class="sh-b"><span></span><button type="button" data-px>닫기</button><button type="submit" class="pri" id="pp-ok" hidden>저장</button></div>
+  </form>
+</div>
+<div id="nw" hidden role="dialog" aria-modal="true" aria-labelledby="nw-t">
+  <div class="nw-bg" data-nx></div>
+  <div class="nw-box">
+    <h3 id="nw-t">새로 바뀐 내용</h3>
+    <div id="nw-list"></div>
+    <button type="button" class="nw-ok" data-nx>확인했어요</button>
+  </div>
+</div>
+<div id="toast" hidden role="status"></div>
+<script type="application/json" id="news">[{"id": "2026-12-15 12:55", "d": "12/15 오후", "items": ["'기타' 탭 이름을 '숙소·렌트카'로 변경", "서덜랜드 숙소: 1안 Blesfontein Guest Farm 추가, 기존 Kambro Kind는 2안"]}, {"id": "2026-12-15", "d": "12/15", "items": ["참석자 16명으로 변경 (김희성·이동미 불참), 팀사역 명단도 함께 정리", "개요: KWF 장소에 '300명 공간을 선교사님께서 별도로 확인중' 추가"]}, {"id": "2026-12-10", "d": "12/10", "items": ["차량배치 탭 추가 — 섞기로 1·2·3호차 배정", "공지사항 탭 추가", "참석자 이름을 누르면 영문 이름 확인", "준비물: 1·2·3호차 차량 표지판 추가"]}, {"id": "2026-12-02", "d": "12/02", "items": ["준비물: 무전기, 이름표, 포스터, 달력 추가"]}, {"id": "2026-11-30", "d": "11/30", "items": ["회의록: 11/29 아프리카 선교 모임 추가", "기타: 집회 장소(Paarl) 주소와 지도, 숙소 정보 추가"]}]</script>
+<script type="application/json" id="snap">{"people": [{"name": "이경희", "note": "", "order": 1, "id": "s-people-0"}, {"name": "전지종", "note": "", "order": 2, "id": "s-people-1", "en": "JIJONG JON"}, {"name": "박승래", "note": "", "order": 3, "id": "s-people-2"}, {"name": "박경숙", "note": "", "order": 4, "id": "s-people-3"}, {"name": "조종훈", "note": "", "order": 5, "id": "s-people-4"}, {"name": "박미애", "note": "", "order": 6, "id": "s-people-5"}, {"name": "정예현", "note": "", "order": 7, "id": "s-people-6"}, {"name": "김충만", "note": "", "order": 8, "id": "s-people-7"}, {"name": "박강현", "note": "", "order": 9, "id": "s-people-8"}, {"name": "박예은", "note": "", "order": 10, "id": "s-people-9"}, {"name": "양채림", "note": "", "order": 11, "id": "s-people-10"}, {"name": "임차연", "note": "", "order": 12, "id": "s-people-11"}, {"name": "김채린", "note": "", "order": 13, "id": "s-people-12"}, {"name": "문기범", "note": "", "order": 14, "id": "s-people-13"}, {"name": "이동훈", "note": "", "order": 15, "id": "s-people-14"}, {"name": "이문희", "note": "", "order": 16, "id": "s-people-15"}], "roles": [{"name": "싱어", "who": "김충만, 김채린, 문기범", "note": "", "order": 1, "id": "s-roles-0"}, {"name": "워십", "who": "정예현, 임차연, 박예은", "note": "", "order": 2, "id": "s-roles-1"}, {"name": "세션", "who": "김충만", "note": "", "order": 3, "id": "s-roles-2"}, {"name": "어린이사역", "who": "양채림", "note": "", "order": 4, "id": "s-roles-3"}, {"name": "영상(사진, 동영상)", "who": "김충만, 전지종, 임차연", "note": "", "order": 5, "id": "s-roles-4"}, {"name": "안내", "who": "박경숙, 박미애", "note": "", "order": 6, "id": "s-roles-5"}, {"name": "피딩 및 전도물품", "who": "박승래", "note": "", "order": 7, "id": "s-roles-6"}, {"name": "문서(핸드북,기도편지,전도지)", "who": "박예은, 정예현", "note": "", "order": 8, "id": "s-roles-7"}, {"name": "의료", "who": "사모님", "note": "", "order": 9, "id": "s-roles-8"}, {"name": "스킷드라마", "who": "임차연", "note": "", "order": 10, "id": "s-roles-9"}, {"name": "음향 및 자막", "who": "조종훈, 박강현", "note": "", "order": 11, "id": "s-roles-10"}, {"name": "식사담당", "who": "", "note": "", "order": 12, "id": "s-roles-11"}, {"name": "회계", "who": "박경숙", "note": "", "order": 13, "id": "s-roles-12"}], "prep": [{"text": "KWF 3회 및 전도용 피딩 물품(초코파이, 비닐봉투 포함)", "who": "", "cat": "사역 물품", "done": false, "order": 1, "id": "s-prep-0"}, {"text": "전도 물품", "who": "", "cat": "사역 물품", "done": false, "order": 2, "id": "s-prep-1"}, {"text": "KWF 음원(MR)", "who": "", "cat": "사역 물품", "done": false, "order": 3, "id": "s-prep-2"}, {"text": "선교사님들 섬김 물품(달력, 양념류 포함)", "who": "", "cat": "사역 물품", "done": false, "order": 4, "id": "s-prep-3"}, {"text": "세관 제출용 Letter(추후 검토)", "who": "", "cat": "짐·세관", "done": false, "order": 5, "id": "s-prep-4"}, {"text": "같은 물품은 여러 사람 짐에 나눠 포장 (박스 지양)", "who": "", "cat": "짐·세관", "done": false, "order": 6, "id": "s-prep-5"}, {"text": "온라인 입국 서류 사전 작성", "who": "", "cat": "입국", "done": false, "order": 7, "id": "s-prep-6"}, {"text": "현지 선교사용 조끼(선교사님 부탁)", "who": "", "cat": "사역 물품", "done": false, "order": 8, "id": "s-prep-7"}, {"text": "학교방문시 교장선생님 선물", "who": "", "cat": "사역 물품", "done": false, "order": 9, "id": "s-prep-8"}, {"text": "여행자보험", "who": "", "cat": "사역 물품", "done": false, "order": 10, "id": "s-prep-9"}, {"text": "개인준비물(사파리모자,썬크림,선교티등)", "who": "", "cat": "사역 물품", "done": false, "order": 11, "id": "s-prep-10"}, {"text": "선교티", "who": "", "cat": "사역 물품", "done": false, "order": 12, "id": "s-prep-11"}, {"text": "무전기", "who": "", "cat": "사역 물품", "done": false, "order": 13, "id": "s-prep-12"}, {"text": "이름표", "who": "", "cat": "사역 물품", "done": false, "order": 14, "id": "s-prep-13"}, {"text": "포스터", "who": "", "cat": "사역 물품", "done": false, "order": 15, "id": "s-prep-14"}, {"text": "달력", "who": "", "cat": "사역 물품", "done": false, "order": 16, "id": "s-prep-15"}, {"text": "1·2·3호차 차량 표지판", "who": "", "cat": "사역 물품", "done": false, "order": 17, "id": "s-prep-16"}], "program": [{"time": "15분", "title": "입장·자리 안내", "who": "안내", "note": "이름표, 자리 배치", "order": 1, "id": "s-program-0"}, {"time": "5분", "title": "환영 인사·팀 소개", "who": "선교사님", "note": "통역", "order": 2, "id": "s-program-1"}, {"time": "50분", "title": "오프닝 찬양 및 워십", "who": "싱어·워십·세션", "note": "음원(MR)", "order": 3, "id": "s-program-2"}, {"time": "10분", "title": "스킷드라마", "who": "드라마", "note": "", "order": 4, "id": "s-program-3"}, {"time": "30분", "title": "말씀", "who": "", "note": "통역", "order": 5, "id": "s-program-4"}, {"time": "15분", "title": "결단·기도", "who": "전체", "note": "", "order": 6, "id": "s-program-5"}, {"time": "10분", "title": "마무리 찬양", "who": "싱어", "note": "", "order": 7, "id": "s-program-6"}, {"time": "25분", "title": "피딩 및 귀가", "who": "피딩", "note": "", "order": 8, "id": "s-program-7"}], "cars": [{"name": "렌트카1", "main": "", "sub": "", "note": "", "order": 1, "id": "s-cars-0"}, {"name": "렌트카2", "main": "", "sub": "", "note": "", "order": 2, "id": "s-cars-1"}, {"name": "렌트카3", "main": "", "sub": "", "note": "", "order": 3, "id": "s-cars-2"}], "content": {"overview": "<h2>개요<\/h2>\n<p class=\"lead\">처음 진행하는 아프리카에서의 KWF이므로 소규모로 시작하고, 이후 필요한 부분을 계속 확대합니다.<\/p>\n<div class=\"min\"><div><b>3<\/b><span>KWF 집회<\/span><\/div><div><b>1<\/b><span>어린이 사역<\/span><\/div><div><b>1<\/b><span>전도<\/span><\/div><\/div>\n<div class=\"card\"><dl class=\"kv\"><dt>기간<\/dt><dd>2027. 2. 2(화) – 2. 10(수)<\/dd><dt>장소<\/dt><dd>남아공 케이프타운 · 마지막 날 Sutherland<\/dd><dt>출국<\/dt><dd>ET 0673 · 2/02 00:05 인천<\/dd><dt>귀국<\/dt><dd>ET 0844 · 2/09 13:50 케이프타운 → 2/10 15:45 인천<\/dd><dt>KWF<\/dt><dd>청소년 대상, 집회당 약 100명, 교회 옆 센터 2층 (300명 들어갈 수 있는 공간을 선교사님께서 별도로 확인중)<\/dd><\/dl><\/div>\n<h3>지금 확인할 것<\/h3>\n<ul class=\"chk\"><li>항공권: 화·목요일 가격 확인 후 120만원대에서 예약<\/li><li>숙소, 렌트카 확정<\/li><li>KWF 대상 확정 (선교사님과 상의)<\/li><li>어린이 사역 학교 선정, 일정 확정<\/li><li>음향 장비 렌트처 확인<\/li><\/ul>\n<h3>기도 제목<\/h3>\n<ol><li>아프리카 땅에서 진행되는 첫 번째 KWF가 오직 주님의 뜻과 인도하심을 따라 나아가는 아름다운 선교가 될 수 있도록<\/li><li>이번 선교를 시작으로 아프리카에 성령의 역사가 나타남으로 예배가 회복되고, 가는 곳마다 교회가 세워지도록<\/li><li>선교팀원들이 먼저 회개함으로 마음을 정결케 하여 하나님께서 귀히 쓰시는 그릇이 되도록<\/li><li>그 땅을 향한 아버지의 뜻을 깨달아 알게 하시고, 예수 그리스도의 복음을 전하는 데 크게 쓰임받는 TGC 교회가 되도록<\/li><li>오직 하나님의 영광을 위하여 달려가도록<\/li><\/ol>", "schedule": "<h2>일정표 (미정)<\/h2><h3>항공편<\/h3>\n<table><thead><tr><th>구간<\/th><th>편명<\/th><th>출발 → 도착<\/th><\/tr><\/thead><tbody><tr><td>인천 → 케이프타운<\/td><td class=\"n\">ET 0673<\/td><td>2/02 00:05 → 14:10<\/td><\/tr><tr><td>케이프타운 → 인천<\/td><td class=\"n\">ET 0844<\/td><td>2/09 13:50 → 2/10 15:45<\/td><\/tr><\/tbody><\/table>\n<div class=\"legend\"><span class=\"pill p-k\">사역<\/span><span class=\"pill p-y\">쉼·별 보기<\/span><span class=\"pill p-s\">이동<\/span><\/div><div class=\"days\"><div class=\"day f\"><div class=\"d\"><b>02<\/b><i>화<\/i><\/div><div class=\"r\"><div><em>오전<\/em><span>00:05 인천 출발 (ET 0673)<\/span><\/div><div><em>오후<\/em><span>14:10 케이프타운 도착 · 숙소 이동 · 슈퍼 견학<\/span><\/div><div><em>저녁<\/em><span>숙소<\/span><\/div><\/div><\/div><div class=\"day \"><div class=\"d\"><b>03<\/b><i>수<\/i><\/div><div class=\"r\"><div><em>오전<\/em><span>희망봉<\/span><\/div><div><em>오후<\/em><span>시내정탐 및 슈퍼 장보기(피딩)<\/span><\/div><div><em>저녁<\/em><span>숙소<\/span><\/div><\/div><\/div><div class=\"day k\"><div class=\"d\"><b>04<\/b><i>목<\/i><\/div><div class=\"r\"><div><em>오전<\/em><span>Packing(피딩) 및 리허설, 현장점검<\/span><\/div><div><em>오후<\/em><span><strong>KWF<\/strong><\/span><\/div><div><em>저녁<\/em><span>숙소<\/span><\/div><\/div><\/div><div class=\"day k\"><div class=\"d\"><b>05<\/b><i>금<\/i><\/div><div class=\"r\"><div><em>오전<\/em><span><strong>어린이사역, 학교방문<\/strong><\/span><\/div><div><em>오후<\/em><span><strong>KWF<\/strong><\/span><\/div><div><em>저녁<\/em><span>숙소<\/span><\/div><\/div><\/div><div class=\"day k\"><div class=\"d\"><b>06<\/b><i>토<\/i><\/div><div class=\"r\"><div><em>오전<\/em><span>전도 (가정방문 및 피딩)<\/span><\/div><div><em>오후<\/em><span><strong>KWF<\/strong><\/span><\/div><div><em>저녁<\/em><span>숙소<\/span><\/div><\/div><\/div><div class=\"day \"><div class=\"d\"><b>07<\/b><i>일<\/i><\/div><div class=\"r\"><div><em>오전<\/em><span>주일예배<\/span><\/div><div><em>오후<\/em><span>케이프타운 정탐<\/span><\/div><div><em>저녁<\/em><span>레스토랑<\/span><\/div><\/div><\/div><div class=\"day s\"><div class=\"d\"><b>08<\/b><i>월<\/i><\/div><div class=\"r\"><div><em>오전<\/em><span>Matjiesfontein 브런치 → Sutherland 도착<\/span><\/div><div><em>오후<\/em><span>A Time with God · Under the Stars<\/span><\/div><div><em>저녁<\/em><span>레스토랑<\/span><\/div><\/div><\/div><div class=\"day f\"><div class=\"d\"><b>09<\/b><i>화<\/i><\/div><div class=\"r\"><div><em>오전<\/em><span>06:00 공항 이동 · 13:50 출발 (ET 0844)<\/span><\/div><\/div><\/div><div class=\"day f\"><div class=\"d\"><b>10<\/b><i>수<\/i><\/div><div class=\"r\"><div><em>오후<\/em><span>15:45 인천 도착<\/span><\/div><div><em>저녁<\/em><span>수요예배 참석<\/span><\/div><\/div><\/div><\/div><div class=\"note\">어린이 사역 일정은 추후 확정 예정입니다.<\/div>", "ministry": "<h2>사역 계획<\/h2>\n<h3>KWF · 3회<\/h3>\n<div class=\"card\"><dl class=\"kv\"><dt>장소<\/dt><dd>교회 옆 센터 2층 (지난번 점심 식사한 건물)<\/dd><dt>주소<\/dt><dd><a href=\"https://www.google.com/maps/search/?api=1&amp;query=1-5+Sanddrift+St,+Lemoenkloof,+Paarl,+7646,+South+Africa\">1-5 Sanddrift St, Lemoenkloof, Paarl, 7646 남아프리카 공화국<\/a><\/dd><dt>규모<\/dt><dd>집회당 약 100명 (센터 공간 제한)<\/dd><dt>대상<\/dt><dd>청소년 중심 — 장년 일부, 선교사님과 조율 중<\/dd><dt>음향<\/dt><dd>현장 장비 없음, 별도 렌트<\/dd><dt>세션<\/dt><dd>악기 대여가 어려워 음원(MR)으로 진행<\/dd><dt>이동<\/dt><dd>선교사님 사역 지역 아이들을 봉고로 이동, 우리 렌트카 지원<\/dd><\/dl><\/div>\n<p class=\"lead\">별도 장소를 빌리면 200~300명도 가능하지만, 안전과 첫 KWF임을 고려해 선교사님 가용 범위 안에서 진행합니다.<\/p>\n<h3>어린이 사역 · 1회<\/h3><ul><li>초등학교 방문, 여러 학교 중 선택 예정<\/li><li>수업 시간 중 한 시간을 배정받아 집회<\/li><\/ul>\n<h3>전도 · 1회<\/h3><ul><li>선교사님 사역 지역: 가정방문<\/li><li>전도지와 피딩물품 준비<\/li><\/ul>\n<h3>그 밖의 일정<\/h3><ul><li>희망봉 방문, 케이프타운 정탐<\/li><li>Sutherland 별 보기 — [창15:5-6] 5 그를 이끌고 밖으로 나가 이르시되 하늘을 우러러 뭇별을 셀 수 있나 보라 또 그에게 이르시되 네 자손이 이와 같으리라 6 아브람이 여호와를 믿으니 여호와께서 이를 그의 의로 여기시고<\/li><\/ul>", "etc": "<h2>숙소·렌트카<\/h2>\n<h3>숙소<\/h3>\n<ul><li>케이프타운 숙소: 확인 중<\/li><li>Sutherland 숙소: 확인 중<\/li><\/ul>\n<h3>선교비<\/h3>\n<table><tbody><tr><td>학생<\/td><td class=\"n\"><b>50만원<\/b><\/td><\/tr><tr><td>장년<\/td><td class=\"n\">검토 중<\/td><\/tr><\/tbody><\/table>", "carnote": "<h4>참고<\/h4><ul><li>QEEQ 통해 확인 중<\/li><\/ul>"}}</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const days=[
+ {d:"2/02",w:"화",c:"f",am:"00:05 인천 출발 (ET 0673)",pm:"14:10 케이프타운 도착 · 숙소 이동 · 슈퍼 견학",ev:"숙소"},
+ {d:"2/03",w:"수",c:"",am:"피딩 준비 · 슈퍼 장보기",pm:"Packing · KWF 리허설 · 준비물 점검",ev:"숙소"},
+ {d:"2/04",w:"목",c:"k",am:"장소 점검 · 현지 성도 동역 연습",pm:"<strong>KWF</strong>",ev:"양고기 (숙소)"},
+ {d:"2/05",w:"금",c:"k",am:"<strong>전도</strong> · 장소 점검",pm:"<strong>KWF</strong>",ev:"숙소"},
+ {d:"2/06",w:"토",c:"k",am:"<strong>어린이 사역</strong>",pm:"<strong>KWF</strong>",ev:"레스토랑"},
+ {d:"2/07",w:"일",c:"",am:"주일예배",pm:"케이프타운 정탐",ev:"레스토랑"},
+ {d:"2/08",w:"월",c:"s",am:"Matjiesfontein 브런치 → Sutherland 도착",pm:"A Time with God · Under the Stars",ev:"레스토랑"},
+ {d:"2/09",w:"화",c:"f",am:"06:00 공항 이동 · 13:50 출발 (ET 0844)",pm:"",ev:""},
+ {d:"2/10",w:"수",c:"f",am:"",pm:"15:45 인천 도착",ev:"수요예배 참석"}
+];
+const row=(k,v)=>v?`<div><em>${k}</em><span>${v}</span></div>`:"";
+$("days").innerHTML=days.map(x=>`<div class="day ${x.c}"><div class="d"><b>${x.d.split("/")[1]}</b><i>${x.w}</i></div><div class="r">${row("오전",x.am)}${row("오후",x.pm)}${row("저녁",x.ev)}</div></div>`).join("");
+
+const OK=new Set("H2 H3 H4 P UL OL LI B STRONG EM I U BR DIV SPAN SMALL TABLE THEAD TBODY TR TH TD DL DT DD DETAILS SUMMARY A".split(" "));
+const DROP=new Set("SCRIPT STYLE IFRAME OBJECT EMBED LINK META TEMPLATE SVG MATH FORM INPUT BUTTON TEXTAREA SELECT IMG VIDEO AUDIO".split(" "));
+function walk(n){
+  for(const c of [...n.childNodes]){
+    if(c.nodeType===8){c.remove();continue}
+    if(c.nodeType!==1)continue;
+    if(DROP.has(c.tagName)){c.remove();continue}
+    walk(c);
+    if(!OK.has(c.tagName)){c.replaceWith(...c.childNodes);continue}
+    for(const a of [...c.attributes]){
+      const k=a.name.toLowerCase();
+      const keep=k==="class"&&/^[\w\s-]*$/.test(a.value)||(k==="open"&&c.tagName==="DETAILS")||(k==="href"&&c.tagName==="A"&&/^https?:\/\//i.test(a.value));
+      if(!keep)c.removeAttribute(a.name);
+    }
+    if(c.tagName==="A"){c.setAttribute("target","_blank");c.setAttribute("rel","noopener")}
+  }
+}
+function clean(html){const d=new DOMParser().parseFromString("<body>"+String(html),"text/html");walk(d.body);return d.body.innerHTML}
+
+const CATS=["사역 물품","짐·세관","입국"];
+const S={people:null,roles:null,prep:null,scores:[],cars:null,program:null};
+const toast=m=>{const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3200)};
+const status=(c,m)=>{const e=$("st-"+c);if(e)e.textContent=m};
+
+function renderPeople(){
+  const L=S.people;if(!L)return;
+  $("pcount").textContent=L.length;
+  $("plist").innerHTML=[...L].sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),"ko")).map(x=>`<li data-id="${esc(x.id)}" class="ed" role="button" tabindex="0"><b>${esc(x.name)}</b></li>`).join("");
+}
+function renderRoles(){
+  const L=S.roles;if(!L)return;
+  $("rolelist").innerHTML=L.length?L.map(x=>`<li data-id="${esc(x.id)}"><div><b>${esc(x.name)}</b>${x.note?`<br><span>${esc(x.note)}</span>`:""}</div><span class="who ${x.who?"set":""}">${x.who?esc(x.who):"미정"}</span></li>`).join(""):`<li><span>아직 등록된 사역이 없습니다.</span></li>`;
+}
+function renderPrep(){
+  const L=S.prep;if(!L)return;
+  const cats=[...CATS,...new Set(L.map(x=>x.cat).filter(c=>c&&!CATS.includes(c)))];
+  const html=cats.map(c=>{const it=L.filter(x=>(x.cat||CATS[0])===c);if(!it.length)return"";
+    return `<h3>${esc(c)}</h3><ul class="plist">${it.map(x=>`<li data-id="${esc(x.id)}" class="${x.done?"done":""}"><button class="box" aria-pressed="${!!x.done}" aria-label="준비 완료" disabled></button><div class="tx">${esc(x.text)}${x.who?`<small>담당 · ${esc(x.who)}</small>`:""}</div></li>`).join("")}</ul>`}).join("");
+  $("preplist").innerHTML=html||`<p>아직 항목이 없습니다.</p>`;
+}
+function renderScores(){
+  $("slist").innerHTML=`<p class="lead">아직 올린 악보가 없습니다.</p>`;
+}
+function renderCars(){
+  const L=S.cars;if(!L)return;
+  const v=n=>n?`<dd>${esc(n)}</dd>`:`<dd class="none">미정</dd>`;
+  $("carlist").innerHTML=L.length?L.map(x=>`<div class="car" data-id="${esc(x.id)}"><div class="car-h"><b>${esc(x.name)}</b>${x.note?`<span>${esc(x.note)}</span>`:""}</div><dl><dt>주운전자</dt>${v(x.main)}<dt>보조운전자</dt>${v(x.sub)}</dl></div>`).join(""):`<p class="lead">아직 등록된 렌트카가 없습니다.</p>`;
+}
+const mins=L=>L.reduce((t,x)=>{const m=/(\d+)\s*분/.exec(x.time||"");return t+(m?+m[1]:0)},0);
+const hm=n=>n>=60?`${Math.floor(n/60)}시간${n%60?` ${n%60}분`:""}`:`${n}분`;
+function renderProgram(){
+  const R=S.program;if(!R)return;
+  const t=mins(R);
+  $("pg-sum").innerHTML=t?`총 <b>약 ${hm(t)}</b>`:"";
+  $("pglist").className="pg";
+  $("pglist").innerHTML=R.map(x=>`<li><span class="pt">${esc(x.time)}</span><div><b>${esc(x.title)}</b>${x.who||x.note?`<small>${[x.who,x.note].filter(Boolean).map(esc).join(" · ")}</small>`:""}</div><span></span></li>`).join("");
+}
+function renderAll(){renderPeople();renderRoles();renderPrep();renderScores();renderCars();renderProgram()}
+
+function parkCars(){const sec=$("etc");["staybox","carbox"].forEach(i=>{const x=$(i);if(x&&sec&&x.parentNode!==sec)sec.appendChild(x)})}
+function placeCars(){const x=$("carbox"),c=document.querySelector('[data-c="etc"]');if(!x||!c)return;
+  const h=[...c.querySelectorAll("h3")].find(h=>/선교비/.test(h.textContent));const st=$("staybox");if(h){if(st)c.insertBefore(st,h);c.insertBefore(x,h)}else{parkCars()}}
+function applyContent(id,html){const b=document.querySelector(`[data-c="${id}"]`);if(!b||typeof html!=="string")return;if(id==="etc")parkCars();b.innerHTML=clean(html);if(id==="etc")placeCars()}
+
+$("lb-x").addEventListener("click",()=>{$("lb").hidden=true;$("lb-i").removeAttribute("src")});
+
+const tabs=[...document.querySelectorAll("nav button")];
+const ids=tabs.map(b=>b.dataset.t);
+const show=(id,scroll)=>{
+  if(!ids.includes(id))id="overview";
+  tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===id));
+  document.querySelectorAll("main section").forEach(s=>s.classList.toggle("on",s.id===id));
+  if(scroll){const n=document.querySelector("nav");const y=n.getBoundingClientRect().top+window.scrollY;if(window.scrollY>y)window.scrollTo({top:y});}
+};
+tabs.forEach(b=>b.addEventListener("click",()=>show(b.dataset.t,true)));
+if(location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+show("overview",false);
+placeCars();
+try{const SN=JSON.parse($("snap").textContent);
+  ["people","roles","prep","program","cars"].forEach(k=>{if(Array.isArray(SN[k]))S[k]=SN[k]});
+  Object.entries(SN.content||{}).forEach(([k,h])=>applyContent(k,h));
+  renderAll();}catch(e){}
+
+{
+let N=[];try{N=JSON.parse($("news").textContent)}catch(e){}
+const KEY="kwf-news-seen";
+let seen="";try{seen=localStorage.getItem(KEY)||""}catch(e){}
+const render=list=>{$("nw-list").innerHTML=list.map(n=>`<div class="nw-day"><b>${esc(n.d)}</b><ul>${n.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")};
+const open=(list,title)=>{if(!list.length)return;$("nw-t").textContent=title;render(list);$("nw").hidden=false};
+const close=()=>{$("nw").hidden=true;if(N[0]){try{localStorage.setItem(KEY,N[0].id)}catch(e){}}};
+$("nw").addEventListener("click",e=>{if(e.target.closest("[data-nx]"))close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("nw").hidden)close()});
+$("nw-open").addEventListener("click",()=>open(N.slice(0,4),"최근 업데이트"));
+const fresh=seen?N.filter(n=>n.id>seen):N.slice(0,2);
+if(fresh.length)setTimeout(()=>open(fresh.slice(0,4),seen?"지난번 이후 바뀐 내용":"최근 업데이트"),400);
+}
+{
+function openPerson(name){
+  const x=(S.people||[]).find(p=>p.name===name);if(!x)return;
+  $("pp-t").textContent=name;$("pp-en").textContent=x.en||"(미등록)";
+  $("pp-own").hidden=true;$("pp-ok").hidden=true;$("pp").hidden=false;
+}
+$("pp").addEventListener("click",e=>{if(e.target.closest("[data-px]"))$("pp").hidden=true});
+$("ppf").addEventListener("submit",e=>e.preventDefault());
+const pick=e=>{const li=e.target.closest("li[data-id]");if(!li)return;const x=(S.people||[]).find(p=>p.id===li.dataset.id);x&&openPerson(x.name)};
+$("plist").addEventListener("click",pick);
+$("plist").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}});
+}
+{
+const DRV={"이동훈":0,"김충만":1,"조종훈":2};const PAIR={"이문희":0};
+const off=new Set();let last=null;
+try{JSON.parse(localStorage.getItem("kwf-off")||"[]").forEach(n=>off.add(n))}catch(e){}
+const names=()=>(S.people||[]).map(x=>x.name).sort((a,b)=>a.localeCompare(b,"ko"));
+const fix=()=>$("sg-fix").checked;
+function pool(){
+  const N=names();
+  $("sg-pool").innerHTML=N.map(n=>`<button type="button" class="chip ${fix()&&(n in DRV||n in PAIR)?"drv":""} ${off.has(n)?"off":""}" data-n="${esc(n)}" aria-pressed="${!off.has(n)}">${esc(n)}</button>`).join("");
+  $("sg-n").textContent=N.filter(n=>!off.has(n)).length;
+}
+$("sg-pool").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const n=b.dataset.n;off.has(n)?off.delete(n):off.add(n);try{localStorage.setItem("kwf-off",JSON.stringify([...off]))}catch(e){}pool()});
+$("sg-fix").addEventListener("change",pool);
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function deal(){
+  const on=names().filter(n=>!off.has(n));
+  const cars=[[],[],[]];
+  let rest=on;
+  if(fix()){rest=on.filter(n=>!(n in DRV)&&!(n in PAIR));on.filter(n=>n in DRV).forEach(n=>cars[DRV[n]].push({n,d:1}));on.filter(n=>n in PAIR).forEach(n=>cars[PAIR[n]].push({n,d:0}))}
+  shuffle(rest).forEach(n=>{let k=0;for(let i=1;i<3;i++)if(cars[i].length<cars[k].length)k=i;
+    const ties=[0,1,2].filter(i=>cars[i].length===cars[k].length);cars[ties[rnd(ties.length)]].push({n,d:0})});
+  return cars;
+}
+function showCars(cars,anim){
+  $("vans").innerHTML=cars.map((c,i)=>{const seats=[...c,...Array(Math.max(0,8-c.length)).fill(null)];
+    return `<div class="van"><div class="van-h"><b>${i+1}호차</b><span>${c.length}/8명</span></div><div class="seats">${seats.map(x=>x?`<div class="seat ${x.d?"d":""}">${esc(x.n)}${x.d?"<small style=\"font-size:11px;font-weight:500\">운전</small>":""}</div>`:`<div class="seat empty">빈자리</div>`).join("")}</div></div>`}).join("");
+  const all=[...$("vans").querySelectorAll(".seat")];
+  if(!anim||matchMedia("(prefers-reduced-motion: reduce)").matches){all.forEach(x=>x.classList.add("in"));return}
+  const order=[];for(let r=0;r<8;r++)for(let v=0;v<3;v++)order.push(v*8+r);
+  order.forEach((ix,k)=>setTimeout(()=>all[ix]&&all[ix].classList.add("in"),k*70));
+}
+function go(){
+  const on=names().filter(n=>!off.has(n));
+  if(!on.length){$("sg-msg").textContent="탑승할 사람이 없습니다.";return}
+  if(on.length>24){$("sg-msg").textContent=`${on.length}명은 8인승 3대(24석)를 넘습니다. 불참자를 확인해 주세요.`;return}
+  $("sg-msg").textContent="";$("sg-go").disabled=true;$("sg-act").hidden=true;$("vans").innerHTML="";
+  const d=$("drum"),di=$("drum-in");
+  di.innerHTML=on.map((n,i)=>`<span style="left:${10+rnd(70)}%;top:${15+rnd(60)}%;animation-delay:-${(i%9)/10}s">${esc(n)}</span>`).join("");
+  d.classList.add("on");
+  const wait=matchMedia("(prefers-reduced-motion: reduce)").matches?0:1600;
+  setTimeout(()=>{d.classList.remove("on");last=deal();showCars(last,true);$("sg-go").disabled=false;$("sg-act").hidden=false;
+    const t=new Date();$("sg-msg").textContent=`${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")} 배치 완료`},wait);
+}
+$("sg-go").addEventListener("click",go);$("sg-again").addEventListener("click",go);
+$("sg-copy").addEventListener("click",async()=>{if(!last)return;
+  const t=new Date();const txt=`[차량배치 ${t.getMonth()+1}/${t.getDate()}]\n`+last.map((c,i)=>`${i+1}호차: `+c.map(x=>x.n+(x.d?"(운전)":"")).join(", ")).join("\n");
+  try{await navigator.clipboard.writeText(txt);toast("복사했습니다. 단톡방에 붙여 넣으세요.")}catch(e){toast("복사하지 못했습니다. 화면을 캡처해 주세요.")}});
+pool();
+}
+["people","roles","program","prep","cars","scores"].forEach(k=>status(k,""));
+}
+</script>
+</body>
+</html>
